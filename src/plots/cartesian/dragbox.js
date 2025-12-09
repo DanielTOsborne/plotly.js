@@ -773,7 +773,7 @@ function makeDragBox(gd, plotinfo, x, y, w, h, ns, ew) {
         if(matches.yaxes) axList = axList.concat(matches.yaxes);
 
         var attrs = {};
-        var ax, i;
+        var ax, i, rangeInitial;
 
         // For reset+autosize mode:
         // If *any* of the main axes is not at its initial range
@@ -785,17 +785,11 @@ function makeDragBox(gd, plotinfo, x, y, w, h, ns, ew) {
 
             for(i = 0; i < axList.length; i++) {
                 ax = axList[i];
-                var r0 = ax._rangeInitial0;
-                var r1 = ax._rangeInitial1;
-                var hasRangeInitial =
-                    r0 !== undefined ||
-                    r1 !== undefined;
-
-                if((hasRangeInitial && (
-                        (r0 !== undefined && r0 !== ax.range[0]) ||
-                        (r1 !== undefined && r1 !== ax.range[1])
+                if((ax._rangeInitial && (
+                        ax.range[0] !== ax._rangeInitial[0] ||
+                        ax.range[1] !== ax._rangeInitial[1]
                     )) ||
-                    (!hasRangeInitial && ax.autorange !== true)
+                    (!ax._rangeInitial && !ax.autorange)
                 ) {
                     doubleClickConfig = 'reset';
                     break;
@@ -825,19 +819,12 @@ function makeDragBox(gd, plotinfo, x, y, w, h, ns, ew) {
                 ax = axList[i];
 
                 if(!ax.fixedrange) {
-                    var axName = ax._name;
-
-                    var autorangeInitial = ax._autorangeInitial;
-                    if(ax._rangeInitial0 === undefined && ax._rangeInitial1 === undefined) {
-                        attrs[axName + '.autorange'] = true;
-                    } else if(ax._rangeInitial0 === undefined) {
-                        attrs[axName + '.autorange'] = autorangeInitial;
-                        attrs[axName + '.range'] = [null, ax._rangeInitial1];
-                    } else if(ax._rangeInitial1 === undefined) {
-                        attrs[axName + '.range'] = [ax._rangeInitial0, null];
-                        attrs[axName + '.autorange'] = autorangeInitial;
+                    if(!ax._rangeInitial) {
+                        attrs[ax._name + '.autorange'] = true;
                     } else {
-                        attrs[axName + '.range'] = [ax._rangeInitial0, ax._rangeInitial1];
+                        rangeInitial = ax._rangeInitial;
+                        attrs[ax._name + '.range[0]'] = rangeInitial[0];
+                        attrs[ax._name + '.range[1]'] = rangeInitial[1];
                     }
                 }
             }
