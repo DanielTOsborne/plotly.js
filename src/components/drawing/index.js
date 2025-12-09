@@ -1575,9 +1575,7 @@ function getFullUrl(localId, gd) {
 
     var context = gd._context;
     var baseUrl = context._exportedPlot ? '' : (context._baseUrl || '');
-    return baseUrl ?
-        'url(\'' + baseUrl + '#' + localId + '\')' :
-        'url(#' + localId + ')';
+    return 'url(#' + localId + ')';
 }
 
 drawing.getTranslate = function(element) {
