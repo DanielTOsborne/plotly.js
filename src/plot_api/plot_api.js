@@ -1683,7 +1683,6 @@ function _restyle(gd, aobj, traces) {
             }
 
             doextra(axlist.map(autorangeAttr), true, 0);
-            doextra(axlist.map(rangeAttr), [0, 1], 0);
         }
     }
 
